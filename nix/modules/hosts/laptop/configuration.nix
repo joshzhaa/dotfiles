@@ -20,7 +20,7 @@
         nix
       ];
 
-      # nixpkgs.overlays = [ config.flake.overlays.kde ];
+      environment.systemPackages = with pkgs; [ prismlauncher ];
 
       boot.loader.systemd-boot.enable = true;
       boot.loader.efi.canTouchEfiVariables = true;

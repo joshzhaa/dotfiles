@@ -31,9 +31,19 @@
         nameservers = [ "1.1.1.1" ];
       };
 
-      services = {
-        # Enable CUPS to print documents.
-        printing.enable = true;
+      services.printing = {
+        # Enable CUPS to print document
+        enable = true;
+        drivers = with pkgs; [
+          cups-filters
+          cups-browsed
+        ];
+      };
+      # enabling automatic printer discovery
+      services.avahi = {
+        enable = true;
+        nssmdns4 = true;
+        openFirewall = true;
       };
 
       # Define a user account.
